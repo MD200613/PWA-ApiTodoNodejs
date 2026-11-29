@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { BedRommController } from '../controllers/bedroom.controller';
-import { Connection } from '../middleware/connection.middleware';
-import { Admin } from '../middleware/admin.middleware';
+import { ConnectionMiddleware } from '../middleware/connection.middleware';
+import { AdminMiddleware } from '../middleware/admin.middleware';
 
 export const createBedroomRoutes = (): Router => {
   
@@ -10,9 +10,10 @@ export const createBedroomRoutes = (): Router => {
   const router = Router();
 
   router.get('/getAll', bedroomController.getAllBedrooms);
-  router.post('/create', Connection, Admin, bedroomController.createBedroom);
+  router.post('/create', ConnectionMiddleware, AdminMiddleware, bedroomController.createBedroom);
 
-  
+  router.get('/getAllByType', bedroomController.getBedroomsByType);
+
 
 
 

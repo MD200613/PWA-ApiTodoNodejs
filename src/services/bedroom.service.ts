@@ -11,7 +11,7 @@ export class BedroomService {
         return await bedroomRepository.getAllBedrooms();
     }
 
-    async getBedroomsByType(bedroomType: BedroomTypeResponse): Promise<Bedroom[]> {
+    async getBedroomsByType(bedroomType: BedroomType): Promise<Bedroom[]> {
         return await bedroomRepository.getBedroomsByType(bedroomType);
     }
 

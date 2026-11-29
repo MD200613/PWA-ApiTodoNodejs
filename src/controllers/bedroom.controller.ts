@@ -18,7 +18,7 @@ export class BedRommController {
 
   getBedroomsByType = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     
-    const bedroomType : BedroomTypeResponse = req.body;
+    const bedroomType : BedroomType = req.body;
 
     try {
       const bedrooms = await bedroomService.getBedroomsByType(bedroomType);

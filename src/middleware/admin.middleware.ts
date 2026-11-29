@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import { Unauthorized } from "../errors/Unauthorized";
 import { UserRepository } from "../repositories/user.repository";
 
-export const Admin = async (
+export const AdminMiddleware = async (
     req: Request,
     res: Response,
     next: NextFunction

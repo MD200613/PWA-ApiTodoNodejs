@@ -20,6 +20,11 @@ export class UserRepository {
         return result[0].id;
     }
 
+    async findRoleById(id: string): Promise<string> {
+        const result = await db.select().from(userRoles).where(eq(userRoles.id, id)).limit(1);
+        return result[0].description;
+    }
+
     async registerUser(user: User): Promise<UserResponse> {
             await db.insert(users).values(user);
             return this.mapToUser(user);
@@ -29,6 +34,8 @@ export class UserRepository {
         const accountToConnect = await this.findByEmail(email);
         return this.mapToUser(accountToConnect);
     }
+    
+    
 
     private mapToUser(row: any): UserResponse {
         return {
