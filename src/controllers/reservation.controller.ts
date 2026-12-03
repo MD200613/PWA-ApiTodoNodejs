@@ -1,16 +1,26 @@
 import { Request, Response, NextFunction } from 'express';
 import { ReservationService } from "../services/reservation.service";
+import { CreateReservationRequest } from '../types/reservation.type';
 
 const reservationService = new ReservationService();
 
 export class ReservationController {
     getAllReservations = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    
-    try {
-      const reservations = await reservationService.getAllReservations();
-      res.status(200).json(reservations);
-    } catch (error) {
-      next(error);
-    }
-  };
+        try {
+            const reservations = await reservationService.getAllReservations();
+            res.status(200).json(reservations);
+        } catch (error) {
+            next(error);
+        }
+    };
+
+    createBedroom = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        const reservationRequest: CreateReservationRequest = req.body;
+        try {
+            const reservation = await reservationService.createReservation(reservationRequest);
+            res.status(201).json(reservation);
+        } catch (error) {
+            next(error);
+        }
+    };
 }

@@ -4,6 +4,11 @@ import { Reservation } from "../types/reservation.type";
 import { db } from '../db/connection';
 
 export class ReservationRepository {
+
+    async findById(id: string): Promise<Reservation | null> {
+        const result = await db.select().from(reservations).where(eq(reservations.id, id)).limit(1);
+        return result.length > 0 ? this.mapToReservation(result[0]) : null;
+      }
     //liste des reservations
 
     async getAllReservations(): Promise<Reservation[]> {
@@ -12,6 +17,15 @@ export class ReservationRepository {
             throw new Error("Erreur lors de l'obtention de la liste des réservations");
         
         return result.map(this.mapToReservation);
+    }
+
+    async createReservation(reservation: Reservation): Promise<Reservation> {
+        await db.insert(reservations).values(reservation);
+    
+        const result = await this.findById(reservation.id);
+        if (!result)
+          throw new Error('Failed to create reservation');
+        return result;
     }
 
     //liste des reservations par utilisateur
@@ -27,7 +41,7 @@ export class ReservationRepository {
             nbClients: row.nbClients,
             totalPrice: row.totalPrice,
             createdAt: row.createdAt,
-            UpdatedAt: row.updatedAt
+            updatedAt: row.updatedAt
         }
 
     }

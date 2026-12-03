@@ -13,5 +13,7 @@ export const createReservationRoutes = (): Router => {
 
   router.get('/getAll', reservationController.getAllReservations);
 
+  router.post('/create', reservationController.createBedroom);
+
   return router;
 };
