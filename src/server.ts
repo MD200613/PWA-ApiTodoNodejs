@@ -12,6 +12,7 @@ import { errorHandler } from './middleware/error.middleware';
 import { createUserRoutes } from './routes/user.routes';
 import { createBedroomRoutes } from './routes/bedroom.routes';
 import cookieParser from 'cookie-parser';
+import { createReservationRoutes } from './routes/reservation.routes';
 
 dotenv.config();
 
@@ -31,6 +32,7 @@ app.use(cookieParser());
 app.use('/api', createTodoRoutes());
 app.use('/api/user', createUserRoutes());
 app.use('/api/bedroom', createBedroomRoutes());
+app.use('/api/reservation', createReservationRoutes());
 app.use('/', createHealthRoutes());
 
 app.get('/ping',  (req, res) => {

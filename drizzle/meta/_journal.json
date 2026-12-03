@@ -57,6 +57,13 @@
       "when": 1794668112849,
       "tag": "0007_red_sleepwalker",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1796307490557,
+      "tag": "0008_needy_mephistopheles",
+      "breakpoints": true
     }
   ]
 }

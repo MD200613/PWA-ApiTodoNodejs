@@ -63,3 +63,15 @@ export const bedrooms = mysqlTable('bedrooms', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull()
 })
+
+export const reservations = mysqlTable('reservations', {
+  id: varchar('id', { length: 36 }).primaryKey(),
+  userId: varchar('userId', { length: 36 }).notNull().references(() => users.id),
+  bedroomId: varchar('bedroomId', { length: 36 }).notNull().references(() => bedrooms.id),
+  startAt: timestamp('startAt').notNull(),
+  endAt: timestamp('endAt').notNull(),
+  nbClients: int('nbClients').notNull(),
+  totalPrice: decimal('totalPrice', { precision: 10, scale: 2, mode: "number" }).notNull(),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+  updatedAt: timestamp('updatedAt').defaultNow().onUpdateNow().notNull()
+})
