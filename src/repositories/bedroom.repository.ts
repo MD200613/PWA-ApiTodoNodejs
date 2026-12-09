@@ -39,7 +39,7 @@ export class BedroomRepository {
     const result = await Promise.all(
       bedroomList.map(async x => ({
         ...x,
-        price: x.price + (x.price / 100 * 10),
+        price: x.price - (x.price / 100 * 10),
         bedroomType: await this.findBedroomTypeById(x.bedroomType),
         bed1: await this.findBedTypeById(x.bed1),
         bed2: await this.findBedTypeById(x.bed2)
