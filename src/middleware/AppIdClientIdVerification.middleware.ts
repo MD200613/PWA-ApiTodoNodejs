@@ -8,8 +8,8 @@ export const AppIdClientIdMiddleware = async (
     res: Response,
     next: NextFunction
 ) => {
-    const appId = req.headers["APP_ID"];
-    const clientId = req.headers["CLIENT_ID"];
+    const appId = req.headers["app_id"];
+    const clientId = req.headers["client_id"];
 
     if (!appId || !clientId)
             throw new Unauthorized("AppId ou ClientId manquant");

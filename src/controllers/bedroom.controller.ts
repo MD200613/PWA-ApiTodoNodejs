@@ -21,6 +21,7 @@ export class BedRommController {
 
     try {
       const bedrooms = await bedroomService.getAllAvailableBedroom(availableBedroomRequest);
+
       res.status(200).json(bedrooms);
     } catch (error) {
       next(error);
