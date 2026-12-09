@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { BedRommController } from '../controllers/bedroom.controller';
 import { ConnectionMiddleware } from '../middleware/connection.middleware';
 import { AdminMiddleware } from '../middleware/admin.middleware';
+import { AppIdClientIdMiddleware } from '../middleware/AppIdClientIdVerification.middleware';
 
 export const createBedroomRoutes = (): Router => {
   
@@ -11,7 +12,7 @@ export const createBedroomRoutes = (): Router => {
 
   //Routes de récupération de chambres
   router.get('/getAll', bedroomController.getAllBedrooms);
-  router.post('/getAllAvailable', bedroomController.getAllAvailableBedroom);
+  router.post('/getAllAvailable', AppIdClientIdMiddleware, bedroomController.getAllAvailableBedroom);
   router.get('/getAllByType', bedroomController.getBedroomsByType);
 
   //Route de création de chambres

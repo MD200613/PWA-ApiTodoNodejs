@@ -3,22 +3,19 @@ import jwt from "jsonwebtoken";
 import { Unauthorized } from "../errors/Unauthorized";
 import { UserRepository } from "../repositories/user.repository";
 
-export const AdminMiddleware = async (
+export const AppIdClientIdMiddleware = async (
     req: Request,
     res: Response,
     next: NextFunction
 ) => {
-    const userRepository = new UserRepository();
-    const token = req.cookies?.jwt;
+    const appId = req.headers["APP_ID"];
+    const clientId = req.headers["CLIENT_ID"];
 
-    const payload = jwt.verify(token, process.env.JWT_SECRET || "abc") as {
-        role: string;
-    }
-
-    const adminRole = await userRepository.findRoleByDescription("admin");
-
-    if (payload.role != adminRole)
-        throw new Unauthorized("Vous n'avez pas les privilèges nécessaires" + payload.role);
+    if (!appId || !clientId)
+            throw new Unauthorized("AppId ou ClientId manquant");
     
+    if (appId !== process.env.MY_APP_ID || clientId !== process.env.MY_CLIENT_ID)
+            throw new Unauthorized("ClientId ou AppId invalide");
+
     next();
 }

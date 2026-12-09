@@ -1,8 +1,7 @@
-import { and, eq, gt, isNull, lt, notExists } from 'drizzle-orm';
+import { and, eq, gt, lt, notExists } from 'drizzle-orm';
 import { bedrooms, bedroomTypes, bedTypes, reservations } from '../db/schema';
-import { AvailableBedroomRequest, Bedroom, BedroomResponse } from '../types/bedroom.types';
+import { Bedroom } from '../types/bedroom.types';
 import { db } from '../db/connection';
-import { resourceUsage } from 'node:process';
 import { BedroomType, BedroomTypeResponse } from '../types/bedroomType.types';
 import { BedType } from '../types/bedType.types';
 
