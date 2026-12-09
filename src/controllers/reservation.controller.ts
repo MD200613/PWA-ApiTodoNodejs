@@ -14,7 +14,7 @@ export class ReservationController {
         }
     };
 
-    createBedroom = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    createReservation = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         const reservationRequest: CreateReservationRequest = req.body;
         try {
             const reservation = await reservationService.createReservation(reservationRequest);
