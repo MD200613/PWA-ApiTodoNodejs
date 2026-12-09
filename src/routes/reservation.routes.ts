@@ -1,9 +1,7 @@
 import { Router } from 'express';
-import { BedRommController } from '../controllers/bedroom.controller';
 import { ConnectionMiddleware } from '../middleware/connection.middleware';
 import { AdminMiddleware } from '../middleware/admin.middleware';
 import { ReservationController } from '../controllers/reservation.controller';
-import { Connection } from 'mysql2';
 
 export const createReservationRoutes = (): Router => {
   
@@ -11,9 +9,13 @@ export const createReservationRoutes = (): Router => {
   
   const router = Router();
 
-  router.get('/getAll', reservationController.getAllReservations);
+  //Routes de récupération de réservations
+  router.get('/getAll', ConnectionMiddleware, AdminMiddleware, reservationController.getAllReservations);
 
-  router.post('/create', reservationController.createBedroom);
+
+
+  //Route de création de réservation
+  router.post('/create', ConnectionMiddleware, reservationController.createBedroom);
 
   return router;
 };

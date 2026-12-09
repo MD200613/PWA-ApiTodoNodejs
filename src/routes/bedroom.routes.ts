@@ -9,17 +9,16 @@ export const createBedroomRoutes = (): Router => {
   
   const router = Router();
 
+  //Routes de récupération de chambres
   router.get('/getAll', bedroomController.getAllBedrooms);
-  router.post('/create', ConnectionMiddleware, AdminMiddleware, bedroomController.createBedroom);
-
+  router.post('/getAllAvailable', bedroomController.getAllAvailableBedroom);
   router.get('/getAllByType', bedroomController.getBedroomsByType);
 
+  //Route de création de chambres
+  router.post('/create', ConnectionMiddleware, AdminMiddleware, bedroomController.createBedroom);
 
-
-
-
+  //Routes de récupération de catégories liées à la chambre
   router.get('/getBedroomTypes', bedroomController.getAllBedroomTypes);
-  
   router.get('/getBedTypes', bedroomController.getAllBedTypes);
 
   return router;

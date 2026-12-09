@@ -7,10 +7,13 @@ export const createUserRoutes = () : Router => {
 
     const router = Router();
 
+    //Routes liées au connexion utilisateur
     router.post('/register', userController.registerUser);
     router.post('/login', userController.connectUser);
     router.post('/logout', userController.logout);
 
+    //Route de récupération de données utilisateur
     router.get('/me', ConnectionMiddleware, userController.me);
+    
     return router;
 }

@@ -12,7 +12,7 @@ export class JwtToken {
             email: user.email,
             firstName: user.firstName,
             lastName: user.lastName,
-            role: await this.userRepository.findRoleById(user.role)
+            role: user.role
         };
         const secret = process.env.JWT_SECRET || "une cle secrete";
         const options = {

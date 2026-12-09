@@ -1,4 +1,3 @@
-import { ForeignKey } from 'drizzle-orm/gel-core';
 import { mysqlTable, varchar, boolean, int, decimal, timestamp } from 'drizzle-orm/mysql-core';
 
 // On défini le schéma ici. C'est ce qui sera utilisé pour créer la table dans la base de données.
@@ -72,6 +71,8 @@ export const reservations = mysqlTable('reservations', {
   endAt: timestamp('endAt').notNull(),
   nbClients: int('nbClients').notNull(),
   totalPrice: decimal('totalPrice', { precision: 10, scale: 2, mode: "number" }).notNull(),
+  transactionId: varchar('transactionId', {length: 36}),
+  status: varchar('status', {length: 50}).notNull().default('pending'),
   createdAt: timestamp('createdAt').defaultNow().notNull(),
   updatedAt: timestamp('updatedAt').defaultNow().onUpdateNow().notNull()
 })

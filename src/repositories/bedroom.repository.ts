@@ -1,6 +1,6 @@
-import { eq } from 'drizzle-orm';
-import { bedrooms, bedroomTypes, bedTypes } from '../db/schema';
-import { Bedroom, BedroomResponse } from '../types/bedroom.types';
+import { and, eq, gt, isNull, lt, notExists } from 'drizzle-orm';
+import { bedrooms, bedroomTypes, bedTypes, reservations } from '../db/schema';
+import { AvailableBedroomRequest, Bedroom, BedroomResponse } from '../types/bedroom.types';
 import { db } from '../db/connection';
 import { resourceUsage } from 'node:process';
 import { BedroomType, BedroomTypeResponse } from '../types/bedroomType.types';
@@ -14,12 +14,28 @@ export class BedroomRepository {
     return result.length > 0 ? this.mapToBedroom(result[0]) : null;
   }
 
-  
+
 
   async getAllBedrooms(): Promise<Bedroom[]> {
     const bedroomList = await db.select().from(bedrooms);
 
     //À montrer au prof
+    const result = await Promise.all(
+      bedroomList.map(async x => ({
+        ...x,
+        bedroomType: await this.findBedroomTypeById(x.bedroomType),
+        bed1: await this.findBedTypeById(x.bed1),
+        bed2: await this.findBedTypeById(x.bed2)
+      }))
+    );
+
+    return result.map(this.mapToBedroom);
+  }
+
+
+  async getAllAvailableBedroom(start: Date, end: Date): Promise<Bedroom[]> {
+    const bedroomList = await db.select().from(bedrooms).where(notExists(db.select().from(reservations).where(and(eq(reservations.bedroomId, bedrooms.id), lt(reservations.startAt, end), gt(reservations.endAt, start)))));
+
     const result = await Promise.all(
       bedroomList.map(async x => ({
         ...x,
@@ -120,5 +136,5 @@ export class BedroomRepository {
   }
   //Fin section type de lit
 
-  
+
 }

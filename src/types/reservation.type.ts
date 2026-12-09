@@ -6,12 +6,10 @@ export interface Reservation {
     endAt: Date;
     nbClients: number;
     totalPrice: number;
+    transactionId: string;
+    status: string;
     createdAt: Date;
     updatedAt: Date;
-
-
-    //transactionId: string;
-    //status: string
 }
 
 export interface CreateReservationRequest {

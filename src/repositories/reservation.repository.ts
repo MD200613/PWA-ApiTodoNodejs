@@ -1,7 +1,8 @@
-import { eq } from "drizzle-orm";
+import { and, eq, gt, lt } from "drizzle-orm";
 import { bedroomTypes, reservations } from "../db/schema";
 import { Reservation } from "../types/reservation.type";
 import { db } from '../db/connection';
+import { start } from "node:repl";
 
 export class ReservationRepository {
 
@@ -16,6 +17,16 @@ export class ReservationRepository {
         if (!result)
             throw new Error("Erreur lors de l'obtention de la liste des réservations");
         
+        return result.map(this.mapToReservation);
+    }
+
+    async getReservationsByDates(bedroomId: string, startAt: Date, endAt: Date): Promise<Reservation[]> {
+        const result = await db.select().from(reservations).where(and(eq(reservations.bedroomId, bedroomId), lt(reservations.startAt, endAt), gt(reservations.endAt, startAt)));
+        return result.map(this.mapToReservation);
+    }
+
+    async getReservationByUser(userId: string): Promise<Reservation[]> {
+        const result = await db.select().from(reservations).where(eq(reservations.bedroomId, userId));
         return result.map(this.mapToReservation);
     }
 
@@ -39,6 +50,8 @@ export class ReservationRepository {
             startAt: row.startAt,
             endAt: row.endAt,
             nbClients: row.nbClients,
+            transactionId: row.transactionId,
+            status: row.status,
             totalPrice: row.totalPrice,
             createdAt: row.createdAt,
             updatedAt: row.updatedAt
