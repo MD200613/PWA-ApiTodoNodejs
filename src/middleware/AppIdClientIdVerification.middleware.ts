@@ -11,9 +11,6 @@ export const AppIdClientIdMiddleware = async (
     const appId = req.headers["app_id"];
     const clientId = req.headers["client_id"];
 
-    if (!appId || !clientId)
-            throw new Unauthorized("AppId ou ClientId manquant");
-    
     if (appId !== process.env.MY_APP_ID || clientId !== process.env.MY_CLIENT_ID)
             throw new Unauthorized("ClientId ou AppId invalide");
 
