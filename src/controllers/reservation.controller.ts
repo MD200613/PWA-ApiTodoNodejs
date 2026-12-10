@@ -23,4 +23,14 @@ export class ReservationController {
             next(error);
         }
     };
+
+    createReservationForQuadrivago = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        const reservationRequest: CreateReservationRequest = req.body;
+        try {
+            const reservation = await reservationService.createReservationForQuadrivago(reservationRequest);
+            res.status(201).json(reservation);
+        } catch (error) {
+            next(error);
+        }
+    };
 }
