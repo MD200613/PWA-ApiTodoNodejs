@@ -18,11 +18,19 @@ export class BedRommController {
 
   getAllAvailableBedroom = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     const availableBedroomRequest : AvailableBedroomRequest = req.body;
-    const appId = req.headers["APP_ID"];
-    const clientId = req.headers["CLIENT_ID"];
-
     try {
       const bedrooms = await bedroomService.getAllAvailableBedroom(availableBedroomRequest);
+
+      res.status(200).json(bedrooms);
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  getAllAvailableBedroomForQuadrivago = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    const availableBedroomRequest : AvailableBedroomRequest = req.body;
+    try {
+      const bedrooms = await bedroomService.getAllAvailableBedroomForQuadrivago(availableBedroomRequest);
 
       res.status(200).json(bedrooms);
     } catch (error) {

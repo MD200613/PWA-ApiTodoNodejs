@@ -38,6 +38,21 @@ export class BedroomRepository {
     const result = await Promise.all(
       bedroomList.map(async x => ({
         ...x,
+        bedroomType: await this.findBedroomTypeById(x.bedroomType),
+        bed1: await this.findBedTypeById(x.bed1),
+        bed2: await this.findBedTypeById(x.bed2)
+      }))
+    );
+
+    return result.map(this.mapToBedroom);
+  }
+
+  async getAllAvailableBedroomForQuadrivago(start: Date, end: Date): Promise<Bedroom[]> {
+    const bedroomList = await db.select().from(bedrooms).where(notExists(db.select().from(reservations).where(and(eq(reservations.bedroomId, bedrooms.id), lt(reservations.startAt, end), gt(reservations.endAt, start)))));
+
+    const result = await Promise.all(
+      bedroomList.map(async x => ({
+        ...x,
         price: x.price - (x.price / 100 * 10),
         bedroomType: await this.findBedroomTypeById(x.bedroomType),
         bed1: await this.findBedTypeById(x.bed1),

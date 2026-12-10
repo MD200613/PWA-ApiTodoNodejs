@@ -18,6 +18,13 @@ export class BedroomService {
         return await bedroomRepository.getAllAvailableBedroom(startDate, endDate);
     }
 
+    async getAllAvailableBedroomForQuadrivago(availableBedroomRequest: AvailableBedroomRequest): Promise<Bedroom[]> {
+        const startDate = new Date(availableBedroomRequest.startDate);
+        const endDate = new Date(availableBedroomRequest.endDate);
+
+        return await bedroomRepository.getAllAvailableBedroomForQuadrivago(startDate, endDate);
+    }
+
     async getBedroomsByType(bedroomType: BedroomType): Promise<Bedroom[]> {
         return await bedroomRepository.getBedroomsByType(bedroomType);
     }

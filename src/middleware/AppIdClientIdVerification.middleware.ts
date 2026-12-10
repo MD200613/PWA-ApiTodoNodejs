@@ -11,9 +11,9 @@ export const AppIdClientIdMiddleware = async (
     const appId = req.headers["x-app-id"];
     const clientId = req.headers["x-client-id"];
 
-    console.log(req.headers["x-app_id"]);
+    console.log(req.headers["x-app-id"]);
     
-    console.log(req.headers["x-client_id"]);
+    console.log(req.headers["x-client-id"]);
 
     console.log(process.env.MY_CLIENT_ID);
 
