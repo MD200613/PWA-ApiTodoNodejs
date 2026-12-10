@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { ConnectionMiddleware } from '../middleware/connection.middleware';
 import { AdminMiddleware } from '../middleware/admin.middleware';
 import { ReservationController } from '../controllers/reservation.controller';
+import { AppIdClientIdMiddleware } from '../middleware/AppIdClientIdVerification.middleware';
 
 export const createReservationRoutes = (): Router => {
 
@@ -16,6 +17,7 @@ export const createReservationRoutes = (): Router => {
 
   //Route de création de réservation
   router.post('/create', ConnectionMiddleware, reservationController.createReservation);
+  router.post('/create/quadrivago', AppIdClientIdMiddleware, reservationController.createReservation);
 
   return router;
 };
