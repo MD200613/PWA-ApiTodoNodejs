@@ -25,4 +25,6 @@ export interface ReservationSplite {
     reservationId: string;
     startDate: Date;
     endDate: Date;
+    idBefore: string;
+    idAfter: string;
 }

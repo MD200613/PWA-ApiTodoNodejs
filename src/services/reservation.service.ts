@@ -173,7 +173,7 @@ export class ReservationService {
         const nbDaysResFirst = (resFirstEnd.getTime() - resFirstStart.getTime()) / (1000 * 60 * 60 * 24);
 
         const firstReservation = {
-            id: uuidv4(),
+            id: data.idBefore,
             userId: quadrivagoUser.id,
             bedroomId: actualReservation.bedroomId,
             startDate: resFirstStart,
@@ -209,7 +209,7 @@ export class ReservationService {
         const nbDaysResMiddle = (resMiddleEnd.getTime() - resMiddleStart.getTime()) / (1000 * 60 * 60 * 24);
 
         const middleReservation = {
-            id: uuidv4(),
+            id: data.idAfter,
             userId: quadrivagoUser.id,
             bedroomId: actualReservation.bedroomId,
             startDate: resMiddleStart,
