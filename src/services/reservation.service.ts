@@ -135,7 +135,7 @@ export class ReservationService {
             startDate: resStart,
             endDate: resEnd,
             nbClients: data.nbClients,
-            totalPrice: bedroom.price * nbDays + (bedroom.price * 0,1),
+            totalPrice: bedroom.price * nbDays - (bedroom.price * nbDays * 0.1),
             transactionId: "ddfdcdcdcdc",
             status: "pending",
             createdAt: now,
