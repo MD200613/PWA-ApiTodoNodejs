@@ -32,8 +32,8 @@ export class BedroomRepository {
   }
 
 
-  async getAllAvailableBedroom(start: Date, end: Date): Promise<Bedroom[]> {
-    const bedroomList = await db.select().from(bedrooms).where(notExists(db.select().from(reservations).where(and(eq(reservations.bedroomId, bedrooms.id), lt(reservations.startAt, end), gt(reservations.endAt, start)))));
+  async getAllAvailableBedroom(startDate: Date, endDate: Date): Promise<Bedroom[]> {
+    const bedroomList = await db.select().from(bedrooms).where(notExists(db.select().from(reservations).where(and(eq(reservations.bedroomId, bedrooms.id), lt(reservations.startDate, endDate), gt(reservations.endDate, startDate)))));
 
     const result = await Promise.all(
       bedroomList.map(async x => ({
@@ -47,8 +47,8 @@ export class BedroomRepository {
     return result.map(this.mapToBedroom);
   }
 
-  async getAllAvailableBedroomForQuadrivago(start: Date, end: Date): Promise<Bedroom[]> {
-    const bedroomList = await db.select().from(bedrooms).where(notExists(db.select().from(reservations).where(and(eq(reservations.bedroomId, bedrooms.id), lt(reservations.startAt, end), gt(reservations.endAt, start)))));
+  async getAllAvailableBedroomForQuadrivago(startDate: Date, endDate: Date): Promise<Bedroom[]> {
+    const bedroomList = await db.select().from(bedrooms).where(notExists(db.select().from(reservations).where(and(eq(reservations.bedroomId, bedrooms.id), lt(reservations.startDate, endDate), gt(reservations.endDate, startDate)))));
 
     const result = await Promise.all(
       bedroomList.map(async x => ({

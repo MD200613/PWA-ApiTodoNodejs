@@ -20,8 +20,8 @@ export class ReservationRepository {
         return result.map(this.mapToReservation);
     }
 
-    async getReservationsByDates(bedroomId: string, startAt: Date, endAt: Date): Promise<Reservation[]> {
-        const result = await db.select().from(reservations).where(and(eq(reservations.bedroomId, bedroomId), lt(reservations.startAt, endAt), gt(reservations.endAt, startAt)));
+    async getReservationsByDates(bedroomId: string, startDate: Date, endDate: Date): Promise<Reservation[]> {
+        const result = await db.select().from(reservations).where(and(eq(reservations.bedroomId, bedroomId), lt(reservations.startDate, endDate), gt(reservations.endDate, startDate)));
         return result.map(this.mapToReservation);
     }
 
@@ -47,8 +47,8 @@ export class ReservationRepository {
             id: row.id,
             userId: row.userId,
             bedroomId: row.bedroomId,
-            startAt: row.startAt,
-            endAt: row.endAt,
+            startDate: row.startDate,
+            endDate: row.endDate,
             nbClients: row.nbClients,
             transactionId: row.transactionId,
             status: row.status,

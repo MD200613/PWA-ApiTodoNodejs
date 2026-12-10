@@ -19,8 +19,8 @@ export class ReservationService {
         const userRepository = new UserRepository();
 
         const now = new Date();
-        const resStart = new Date(data.startAt);
-        const resEnd = new Date(data.endAt);
+        const resStart = new Date(data.startDate);
+        const resEnd = new Date(data.endDate);
         const nbDays = (resEnd.getTime() - resStart.getTime()) / (1000 * 60 * 60 * 24);
         const bedroom = await bedroomRepository.findById(data.bedroomId);
         const user = await userRepository.findById(data.userId);
@@ -29,9 +29,9 @@ export class ReservationService {
             throw new BadRequest("Ce client n'existe pas");
         if (!bedroom)
             throw new BadRequest("Cette chambre n'existe pas");
-        if (new Date(data.startAt) < now)
+        if (new Date(data.startDate) < now)
             throw new BadRequest("La date de début de votre réservation est déjà passée, prendre la date actuelle ou future");
-        if (new Date(data.endAt) < new Date(data.startAt))
+        if (new Date(data.endDate) < new Date(data.startDate))
             throw new BadRequest("La date de fin de votre réservation doit être plus tard que la date de début de réservation");
         if (data.nbClients < 1 || data.nbClients > bedroom.nbMaxClients)
             throw new BadRequest("Le nombre de personnes pour la réservation est invalide. Veuillez vérifier si le chiffre est invalide ou si le nombre de clients est supérieur à la capacité maximale de la chambre")
@@ -69,8 +69,8 @@ export class ReservationService {
             id: uuidv4(),
             userId: data.userId,
             bedroomId: data.bedroomId,
-            startAt: resStart,
-            endAt: resEnd,
+            startDate: resStart,
+            endDate: resEnd,
             nbClients: data.nbClients,
             totalPrice: bedroom.price * nbDays,
             transactionId: "ddfdcdcdcdc",
@@ -85,16 +85,16 @@ export class ReservationService {
         const bedroomRepository = new BedroomRepository();
 
         const now = new Date();
-        const resStart = new Date(data.startAt);
-        const resEnd = new Date(data.endAt);
+        const resStart = new Date(data.startDate);
+        const resEnd = new Date(data.endDate);
         const nbDays = (resEnd.getTime() - resStart.getTime()) / (1000 * 60 * 60 * 24);
         const bedroom = await bedroomRepository.findById(data.bedroomId);
 
         if (!bedroom)
             throw new BadRequest("Cette chambre n'existe pas");
-        if (new Date(data.startAt) < now)
+        if (new Date(data.startDate) < now)
             throw new BadRequest("La date de début de votre réservation est déjà passée, prendre la date actuelle ou future");
-        if (new Date(data.endAt) < new Date(data.startAt))
+        if (new Date(data.endDate) < new Date(data.startDate))
             throw new BadRequest("La date de fin de votre réservation doit être plus tard que la date de début de réservation");
         if (data.nbClients < 1 || data.nbClients > bedroom.nbMaxClients)
             throw new BadRequest("Le nombre de personnes pour la réservation est invalide. Veuillez vérifier si le chiffre est invalide ou si le nombre de clients est supérieur à la capacité maximale de la chambre")
@@ -132,8 +132,8 @@ export class ReservationService {
             id: uuidv4(),
             userId: "537ef0c7-ab08-47ea-bc41-91422999ce0d",
             bedroomId: data.bedroomId,
-            startAt: resStart,
-            endAt: resEnd,
+            startDate: resStart,
+            endDate: resEnd,
             nbClients: data.nbClients,
             totalPrice: bedroom.price * nbDays,
             transactionId: "ddfdcdcdcdc",

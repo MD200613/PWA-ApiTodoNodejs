@@ -2,8 +2,8 @@ export interface Reservation {
     id: string;
     userId: string;
     bedroomId: string;
-    startAt: Date;
-    endAt: Date;
+    startDate: Date;
+    endDate: Date;
     nbClients: number;
     totalPrice: number;
     transactionId: string;
@@ -15,8 +15,8 @@ export interface Reservation {
 export interface CreateReservationRequest {
     userId: string;
     bedroomId: string;
-    startAt: Date;
-    endAt: Date;
+    startDate: Date;
+    endDate: Date;
     nbClients: number;
     totalPrice: number;
 }
