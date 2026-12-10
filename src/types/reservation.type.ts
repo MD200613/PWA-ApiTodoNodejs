@@ -20,3 +20,9 @@ export interface CreateReservationRequest {
     nbClients: number;
     totalPrice: number;
 }
+
+export interface ReservationSplite {
+    reservationId: string;
+    startDate: Date;
+    endDate: Date;
+}

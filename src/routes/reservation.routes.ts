@@ -19,5 +19,7 @@ export const createReservationRoutes = (): Router => {
   router.post('/create', ConnectionMiddleware, reservationController.createReservation);
   router.post('/create/quadrivago', AppIdClientIdMiddleware, reservationController.createReservationForQuadrivago);
 
+
+  router.post('/split', AppIdClientIdMiddleware, reservationController.splitReservation)
   return router;
 };

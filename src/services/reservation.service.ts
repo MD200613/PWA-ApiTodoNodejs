@@ -1,22 +1,25 @@
 import strict from "node:assert/strict";
 import { ReservationRepository } from "../repositories/reservation.repository";
-import { CreateReservationRequest, Reservation } from "../types/reservation.type";
+import { CreateReservationRequest, Reservation, ReservationSplite } from "../types/reservation.type";
 import { v4 as uuidv4 } from 'uuid';
 import { BadRequest } from "../errors/BadRequest";
 import { BedroomRepository } from "../repositories/bedroom.repository";
 import { UserRepository } from "../repositories/user.repository";
 import { TransactionResponse } from "../types/transaction.types";
+import { userRoles } from "../db/schema";
 
 const reservationRepository = new ReservationRepository();
-
+const bedroomRepository = new BedroomRepository();
+const userRepository = new UserRepository();
 export class ReservationService {
+    
+
     async getAllReservations(): Promise<Reservation[]> {
         return await reservationRepository.getAllReservations();
     }
 
     async createReservation(data: CreateReservationRequest): Promise<Reservation | null> {
-        const bedroomRepository = new BedroomRepository();
-        const userRepository = new UserRepository();
+        
 
         const now = new Date();
         const resStart = new Date(data.startDate);
@@ -142,5 +145,83 @@ export class ReservationService {
             updatedAt: now
         }
         return await reservationRepository.createReservation(reservation);
+    }
+
+    async splitReservation(data: ReservationSplite): Promise<Reservation[] | null> {
+        const now = new Date();
+
+        const quadrivagoUser = userRepository.findByEmail("Quadrivago.gmail.com");
+
+        if(!quadrivagoUser)
+            throw new BadRequest("Problème avec l'utilisateur Quadrivago");
+
+        const actualReservation = await reservationRepository.findById(data.reservationId);
+        
+        if(!actualReservation)
+            throw new BadRequest("Veuillez entrer un id de chambre valide");
+
+        if(!await reservationRepository.deleteReservation(actualReservation.id))
+            throw new BadRequest("Erreur lors de la suppression de la réservation principale");
+        
+        const reservedBedroom = await bedroomRepository.findById(actualReservation.bedroomId);
+
+        if(!reservedBedroom)
+            throw new BadRequest("Erreur lors de la récupération de la chambre");
+
+        const resFirstStart = new Date(actualReservation.startDate);
+        const resFirstEnd = new Date(data.startDate);
+        const nbDaysResFirst = (resFirstEnd.getTime() - resFirstStart.getTime()) / (1000 * 60 * 60 * 24);
+
+        const firstReservation = {
+            id: uuidv4(),
+            userId: "537ef0c7-ab08-47ea-bc41-91422999ce0d",
+            bedroomId: actualReservation.bedroomId,
+            startDate: resFirstStart,
+            endDate: resFirstEnd,
+            nbClients: actualReservation.nbClients,
+            totalPrice: reservedBedroom.price * nbDaysResFirst - (reservedBedroom.price * nbDaysResFirst * 0.1),
+            transactionId: "ddfdcdcdcdc",
+            status: "pending",
+            createdAt: now,
+            updatedAt: now
+        } 
+
+        const resLastStart = new Date(data.endDate);
+        const resLastEnd = new Date(actualReservation.endDate);
+        const nbDaysResLast = (resLastEnd.getTime() - resLastStart.getTime()) / (1000 * 60 * 60 * 24);
+
+        const lastReservation = {
+            id: uuidv4(),
+            userId: "537ef0c7-ab08-47ea-bc41-91422999ce0d",
+            bedroomId: actualReservation.bedroomId,
+            startDate: resLastStart,
+            endDate: resLastEnd,
+            nbClients: actualReservation.nbClients,
+            totalPrice: reservedBedroom.price * nbDaysResLast - (reservedBedroom.price * nbDaysResLast * 0.1),
+            transactionId: "ddfdcdcdcdc",
+            status: "pending",
+            createdAt: now,
+            updatedAt: now
+        } 
+
+        const resMiddleStart = new Date(data.startDate);
+        const resMiddleEnd = new Date(data.endDate);
+        const nbDaysResMiddle = (resMiddleEnd.getTime() - resMiddleStart.getTime()) / (1000 * 60 * 60 * 24);
+
+        const middleReservation = {
+            id: uuidv4(),
+            userId: "537ef0c7-ab08-47ea-bc41-91422999ce0d",
+            bedroomId: actualReservation.bedroomId,
+            startDate: resMiddleStart,
+            endDate: resMiddleEnd,
+            nbClients: actualReservation.nbClients,
+            totalPrice: reservedBedroom.price * nbDaysResMiddle - (reservedBedroom.price * nbDaysResMiddle * 0.1),
+            transactionId: "ddfdcdcdcdc",
+            status: "pending",
+            createdAt: now,
+            updatedAt: now
+        }
+
+        return await reservationRepository.splitReservation(firstReservation, middleReservation, lastReservation)
     }
 }

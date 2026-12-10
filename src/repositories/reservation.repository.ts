@@ -3,20 +3,25 @@ import { bedroomTypes, reservations } from "../db/schema";
 import { Reservation } from "../types/reservation.type";
 import { db } from '../db/connection';
 import { start } from "node:repl";
+import { UserRepository } from "./user.repository";
+import { v4 as uuidv4 } from 'uuid';
+import { realtimeTopic } from "drizzle-orm/supabase";
 
 export class ReservationRepository {
+
+    userRepository = new UserRepository();
 
     async findById(id: string): Promise<Reservation | null> {
         const result = await db.select().from(reservations).where(eq(reservations.id, id)).limit(1);
         return result.length > 0 ? this.mapToReservation(result[0]) : null;
-      }
+    }
     //liste des reservations
 
     async getAllReservations(): Promise<Reservation[]> {
         const result = await db.select().from(reservations);
         if (!result)
             throw new Error("Erreur lors de l'obtention de la liste des réservations");
-        
+
         return result.map(this.mapToReservation);
     }
 
@@ -32,15 +37,33 @@ export class ReservationRepository {
 
     async createReservation(reservation: Reservation): Promise<Reservation> {
         await db.insert(reservations).values(reservation);
-    
+
         const result = await this.findById(reservation.id);
         if (!result)
-          throw new Error('Failed to create reservation');
+            throw new Error('Failed to create reservation');
         return result;
     }
 
+    async splitReservation(firstReservation: Reservation, middleReservation: Reservation, lastReservation: Reservation): Promise<Reservation[]> {
+        const resultFirst = await this.createReservation(firstReservation);
+        const resultMiddle = await this.createReservation(middleReservation);
+        const resultLast = await this.createReservation(lastReservation);
+
+        if (!resultFirst || !resultMiddle || !resultLast)
+            throw new Error('Failed to create reservation');
+
+        return [firstReservation, middleReservation, lastReservation];
+    }
+
+    async deleteReservation(id: string): Promise<boolean> {
+        await db.delete(reservations).where(eq(reservations.id, id));
+
+        if(!this.findById(id))
+            return true;
+        return false;
+    }
+
     //liste des reservations par utilisateur
-    //ajouter une reservation
 
     private mapToReservation(row: any): Reservation {
         return {
