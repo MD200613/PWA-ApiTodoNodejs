@@ -174,7 +174,7 @@ export class ReservationService {
 
         const firstReservation = {
             id: uuidv4(),
-            userId: quadrivagoUser.email,
+            userId: quadrivagoUser.id,
             bedroomId: actualReservation.bedroomId,
             startDate: resFirstStart,
             endDate: resFirstEnd,
@@ -192,7 +192,7 @@ export class ReservationService {
 
         const lastReservation = {
             id: uuidv4(),
-            userId: quadrivagoUser.email,
+            userId: quadrivagoUser.id,
             bedroomId: actualReservation.bedroomId,
             startDate: resLastStart,
             endDate: resLastEnd,
@@ -210,7 +210,7 @@ export class ReservationService {
 
         const middleReservation = {
             id: uuidv4(),
-            userId: quadrivagoUser.email,
+            userId: quadrivagoUser.id,
             bedroomId: actualReservation.bedroomId,
             startDate: resMiddleStart,
             endDate: resMiddleEnd,
