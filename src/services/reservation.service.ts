@@ -130,8 +130,8 @@ export class ReservationService {
 
         const reservation = {
             id: uuidv4(),
-            userId: data.userId,
-            bedroomId: "Quadrivago",
+            userId: "Quadrivago",
+            bedroomId: data.bedroomId,
             startAt: resStart,
             endAt: resEnd,
             nbClients: data.nbClients,
