@@ -80,4 +80,67 @@ export class ReservationService {
         }
         return await reservationRepository.createReservation(reservation);
     }
+
+    async createReservationForQuadrivago(data: CreateReservationRequest): Promise<Reservation | null> {
+        const bedroomRepository = new BedroomRepository();
+
+        const now = new Date();
+        const resStart = new Date(data.startAt);
+        const resEnd = new Date(data.endAt);
+        const nbDays = (resEnd.getTime() - resStart.getTime()) / (1000 * 60 * 60 * 24);
+        const bedroom = await bedroomRepository.findById(data.bedroomId);
+
+        if (!bedroom)
+            throw new BadRequest("Cette chambre n'existe pas");
+        if (new Date(data.startAt) < now)
+            throw new BadRequest("La date de début de votre réservation est déjà passée, prendre la date actuelle ou future");
+        if (new Date(data.endAt) < new Date(data.startAt))
+            throw new BadRequest("La date de fin de votre réservation doit être plus tard que la date de début de réservation");
+        if (data.nbClients < 1 || data.nbClients > bedroom.nbMaxClients)
+            throw new BadRequest("Le nombre de personnes pour la réservation est invalide. Veuillez vérifier si le chiffre est invalide ou si le nombre de clients est supérieur à la capacité maximale de la chambre")
+        if ((await reservationRepository.getReservationsByDates(bedroom.id, resStart, resEnd)).length > 0)
+            throw new BadRequest("La réservation est impossible dû à l'insisponibilité de la chambre durant certains moments de cette réservation")
+
+        // const bankClientConnexion = await fetch("https://banque.maximlevesque.com/api/auth/login", {
+        //     method: "POST",
+        //     headers: {
+        //         "Content-Type": "application/json"
+        //     },
+        //     body: JSON.stringify({
+        //         "email": "",
+        //         "password": ""  
+        //     })
+        // })
+
+        // const transaction = await fetch("https://banque.maximlevesque.com/api/transactions/payment", {
+        //     method: "POST",
+        //     headers: {
+        //         "Content-Type": "application/json",
+        //         "Authorization": `Bearer ${token}`,
+        //         "x-app-id": process.env.BANK_APP_ID,
+        //         "x-client-id": process.env.BANK_CLIENT_ID
+        //     },
+        //     body: JSON.stringify({
+        //         "amount": bedroom.price * nbDays,
+        //         "description": "Réservation de la chambre " + bedroom.bedroomNumber
+        //     })
+        // })
+
+        // const transactionBody = await transaction.json() as TransactionResponse;
+
+        const reservation = {
+            id: uuidv4(),
+            userId: data.userId,
+            bedroomId: "Quadrivago",
+            startAt: resStart,
+            endAt: resEnd,
+            nbClients: data.nbClients,
+            totalPrice: bedroom.price * nbDays,
+            transactionId: "ddfdcdcdcdc",
+            status: "pending",
+            createdAt: now,
+            updatedAt: now
+        }
+        return await reservationRepository.createReservation(reservation);
+    }
 }
