@@ -31,7 +31,7 @@ export class ReservationRepository {
     }
 
     async getReservationByUser(userId: string): Promise<Reservation[]> {
-        const result = await db.select().from(reservations).where(eq(reservations.bedroomId, userId));
+        const result = await db.select().from(reservations).where(eq(reservations.userId, userId));
         return result.map(this.mapToReservation);
     }
 
@@ -58,9 +58,9 @@ export class ReservationRepository {
     async deleteReservation(id: string): Promise<boolean> {
         await db.delete(reservations).where(eq(reservations.id, id));
 
-        if(!this.findById(id))
-            return true;
-        return false;
+        const reservation = await this.findById(id);
+
+        return reservation === null;
     }
 
     //liste des reservations par utilisateur

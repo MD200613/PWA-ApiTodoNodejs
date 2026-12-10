@@ -150,7 +150,7 @@ export class ReservationService {
     async splitReservation(data: ReservationSplite): Promise<Reservation[] | null> {
         const now = new Date();
 
-        const quadrivagoUser = userRepository.findByEmail("Quadrivago.gmail.com");
+        const quadrivagoUser = await userRepository.findByEmail("Quadrivago.gmail.com");
 
         if(!quadrivagoUser)
             throw new BadRequest("Problème avec l'utilisateur Quadrivago");
@@ -174,7 +174,7 @@ export class ReservationService {
 
         const firstReservation = {
             id: uuidv4(),
-            userId: "537ef0c7-ab08-47ea-bc41-91422999ce0d",
+            userId: quadrivagoUser.email,
             bedroomId: actualReservation.bedroomId,
             startDate: resFirstStart,
             endDate: resFirstEnd,
@@ -192,7 +192,7 @@ export class ReservationService {
 
         const lastReservation = {
             id: uuidv4(),
-            userId: "537ef0c7-ab08-47ea-bc41-91422999ce0d",
+            userId: quadrivagoUser.email,
             bedroomId: actualReservation.bedroomId,
             startDate: resLastStart,
             endDate: resLastEnd,
@@ -210,7 +210,7 @@ export class ReservationService {
 
         const middleReservation = {
             id: uuidv4(),
-            userId: "537ef0c7-ab08-47ea-bc41-91422999ce0d",
+            userId: quadrivagoUser.email,
             bedroomId: actualReservation.bedroomId,
             startDate: resMiddleStart,
             endDate: resMiddleEnd,
