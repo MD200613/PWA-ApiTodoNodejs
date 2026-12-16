@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { BedroomService } from '../services/bedroom.service';
 import { AvailableBedroomRequest, CreateBedroomRequest } from '../types/bedroom.types';
-import { BedroomType, BedroomTypeResponse } from '../types/bedroomType.types';
+import { BedroomType, BedroomTypeResponse, SpecificBedroomType } from '../types/bedroomType.types';
 
 const bedroomService = new BedroomService();
 
@@ -66,6 +66,17 @@ export class BedRommController {
     try {
       const bedroomTypes = await bedroomService.getAllBedroomTypes();
       res.status(200).json(bedroomTypes);
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  getBedroomType = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const specificBedroomType : SpecificBedroomType = req.body;
+
+      const bedroomType = await bedroomService.getBedroomTypeById(specificBedroomType.id);
+      res.status(200).json(bedroomType);
     } catch (error) {
       next(error);
     }

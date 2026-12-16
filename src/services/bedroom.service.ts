@@ -53,6 +53,10 @@ export class BedroomService {
         return await bedroomRepository.getAllBedroomTypes();
     }
 
+    async getBedroomTypeById(id: string): Promise<BedroomType> {
+        return await bedroomRepository.findBedroomTypeById(id);
+    }
+
     async getAllBedTypes(): Promise<BedType[]> {
         return await bedroomRepository.getAllBedTypes();
     }

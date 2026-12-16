@@ -21,6 +21,7 @@ export const createBedroomRoutes = (): Router => {
 
   //Routes de récupération de catégories liées à la chambre
   router.get('/getBedroomTypes', bedroomController.getAllBedroomTypes);
+  router.get('/getBedroomType', bedroomController.getBedroomType);
   router.get('/getBedTypes', bedroomController.getAllBedTypes);
 
   return router;

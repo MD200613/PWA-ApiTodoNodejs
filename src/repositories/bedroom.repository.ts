@@ -22,7 +22,7 @@ export class BedroomRepository {
     const result = await Promise.all(
       bedroomList.map(async x => ({
         ...x,
-        bedroomType: await this.findBedroomTypeById(x.bedroomType),
+        bedroomType: await this.findBedroomTypeDescriptionById(x.bedroomType),
         bed1: await this.findBedTypeById(x.bed1),
         bed2: await this.findBedTypeById(x.bed2)
       }))
@@ -38,7 +38,7 @@ export class BedroomRepository {
     const result = await Promise.all(
       bedroomList.map(async x => ({
         ...x,
-        bedroomType: await this.findBedroomTypeById(x.bedroomType),
+        bedroomType: await this.findBedroomTypeDescriptionById(x.bedroomType),
         bed1: await this.findBedTypeById(x.bed1),
         bed2: await this.findBedTypeById(x.bed2)
       }))
@@ -54,7 +54,7 @@ export class BedroomRepository {
       bedroomList.map(async x => ({
         ...x,
         price: x.price - (x.price / 100 * 10),
-        bedroomType: await this.findBedroomTypeById(x.bedroomType),
+        bedroomType: await this.findBedroomTypeDescriptionById(x.bedroomType),
         bed1: await this.findBedTypeById(x.bed1),
         bed2: await this.findBedTypeById(x.bed2)
       }))
@@ -69,7 +69,7 @@ export class BedroomRepository {
     const result = await Promise.all(
       bedroomList.map(async x => ({
         ...x,
-        bedroomType: await this.findBedroomTypeById(x.bedroomType),
+        bedroomType: await this.findBedroomTypeDescriptionById(x.bedroomType),
         bed1: await this.findBedTypeById(x.bed1),
         bed2: await this.findBedTypeById(x.bed2)
       }))
@@ -106,9 +106,14 @@ export class BedroomRepository {
   //Fin section chambre
 
   //Section type de chambre
-  async findBedroomTypeById(id: string): Promise<string> {
+  async findBedroomTypeDescriptionById(id: string): Promise<string> {
     const result = await db.select().from(bedroomTypes).where(eq(bedroomTypes.id, id)).limit(1);
     return result[0].description;
+  }
+
+  async findBedroomTypeById(id: string): Promise<BedroomType> {
+    const result = await db.select().from(bedroomTypes).where(eq(bedroomTypes.id, id)).limit(1);
+    return result[0];
   }
 
   async getAllBedroomTypes(): Promise<BedroomType[]> {
