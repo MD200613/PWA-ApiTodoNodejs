@@ -43,7 +43,7 @@ export class BedRommController {
     const bedroomType : BedroomType = req.body;
 
     try {
-      const bedrooms = await bedroomService.getBedroomsByType(bedroomType);
+      const bedrooms = await bedroomService.getBedroomsByType(bedroomType.id);
       res.status(200).json(bedrooms);
     } catch (error) {
       next(error);

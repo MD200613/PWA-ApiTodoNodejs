@@ -25,8 +25,8 @@ export class BedroomService {
         return await bedroomRepository.getAllAvailableBedroomForQuadrivago(startDate, endDate);
     }
 
-    async getBedroomsByType(bedroomType: BedroomType): Promise<Bedroom[]> {
-        return await bedroomRepository.getBedroomsByType(bedroomType);
+    async getBedroomsByType(id: string): Promise<Bedroom[]> {
+        return await bedroomRepository.getBedroomsByType(id);
     }
 
     async createBedroom(data: CreateBedroomRequest): Promise<BedroomResponse | null> {

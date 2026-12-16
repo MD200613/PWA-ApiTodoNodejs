@@ -19,7 +19,6 @@ export interface CreateReservationRequest {
     endDate: Date;
     nbClients: number;
     totalPrice: number;
-    
 }
 
 export interface ReservationSplite {

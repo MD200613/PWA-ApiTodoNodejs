@@ -63,8 +63,8 @@ export class BedroomRepository {
     return result.map(this.mapToBedroom);
   }
 
-  async getBedroomsByType(bedroomType: BedroomTypeResponse): Promise<Bedroom[]> {
-    const bedroomList = await db.select().from(bedrooms).where(eq(bedrooms.bedroomType, bedroomType.id));
+  async getBedroomsByType(id: string): Promise<Bedroom[]> {
+    const bedroomList = await db.select().from(bedrooms).where(eq(bedrooms.bedroomType, id));
 
     const result = await Promise.all(
       bedroomList.map(async x => ({
