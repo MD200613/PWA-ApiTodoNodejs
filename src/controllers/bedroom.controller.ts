@@ -73,9 +73,9 @@ export class BedRommController {
 
   getBedroomType = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const specificBedroomType : SpecificBedroomType = req.body;
+      const id  = String(req.query.bedroomTypeId);
 
-      const bedroomType = await bedroomService.getBedroomTypeById(specificBedroomType.id);
+      const bedroomType = await bedroomService.getBedroomTypeById(id);
       res.status(200).json(bedroomType);
     } catch (error) {
       next(error);
