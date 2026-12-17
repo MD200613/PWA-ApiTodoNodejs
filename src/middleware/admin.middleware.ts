@@ -15,7 +15,7 @@ export const AdminMiddleware = async (
         role: string;
     }
 
-    const adminRole = await userRepository.findRoleByDescription("admin");
+    const adminRole = "d3b07384-d113-4374-a434-ec269c73562b";
 
     if (payload.role != adminRole)
         throw new Unauthorized("Vous n'avez pas les privilèges nécessaires" + payload.role);
