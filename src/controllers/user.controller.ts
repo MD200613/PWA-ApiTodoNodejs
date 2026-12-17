@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction, response } from 'express';
 import { UserService } from '../services/user.service';
 import { JwtToken } from '../utils/jwtToken.utils';
-import { LoginUserRequest, RegisterUserRequest } from '../types/user.types';
+import { LoginUserRequest, RegisterUserRequest, UserByIdRequest } from '../types/user.types';
 import { cookies } from 'supertest';
 import { BadRequest } from '../errors/BadRequest';
 import { Unauthorized } from '../errors/Unauthorized';
@@ -63,6 +63,16 @@ export class UserController {
             const decodedToken = jwt.verify(token, process.env.JWT_SECRET || "abc");
 
             res.status(200).json(decodedToken);
+        } catch (error) {
+            next(error)
+        }
+    }
+
+    findById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+        const userRequest: UserByIdRequest = req.body;
+        try {
+            const user = await userService.findUserById(userRequest.id);
+            res.status(200).json(user);
         } catch (error) {
             next(error)
         }

@@ -1,7 +1,7 @@
 import { between } from 'drizzle-orm';
 import { UserRepository } from '../repositories/user.repository';
 import { PasswordHasher } from '../utils/passwordHasher.utils';
-import { LoginUserRequest, RegisterUserRequest, UserResponse } from '../types/user.types';
+import { LoginUserRequest, RegisterUserRequest, User, UserResponse } from '../types/user.types';
 import {BadRequest} from '../errors/BadRequest'
 import { v4 as uuidv4 } from 'uuid';
 
@@ -46,5 +46,9 @@ export class UserService {
             throw new BadRequest("email ou  mot de passe incorrect");
 
         return await userRepository.connectUser(data.email, data.password);
+    }
+
+    async findUserById(userId: string): Promise<UserResponse | null> {
+            return await userRepository.findById(userId);
     }
 }

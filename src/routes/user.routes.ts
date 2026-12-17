@@ -12,8 +12,9 @@ export const createUserRoutes = () : Router => {
     router.post('/login', userController.connectUser);
     router.post('/logout', userController.logout);
 
-    //Route de récupération de données utilisateur
+    //Routes de récupération de données utilisateur
     router.get('/me', ConnectionMiddleware, userController.me);
-    
+    router.post('/findById', ConnectionMiddleware, userController.findById);
+
     return router;
 }

@@ -21,6 +21,10 @@ export interface LoginUserRequest {
     password: string;
 }
 
+export interface UserByIdRequest {
+    id: string;
+}
+
 export interface UserResponse {
     id: string;
     firstName: string;
