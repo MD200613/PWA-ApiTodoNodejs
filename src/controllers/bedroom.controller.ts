@@ -17,9 +17,9 @@ export class BedRommController {
   };
 
   getAllAvailableBedroom = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    const availableBedroomRequest : AvailableBedroomRequest = req.body;
+    const availableBedroomRequest : AvailableBedroomRequest = req.body ;
     try {
-      const bedrooms = await bedroomService.getAllAvailableBedroom(availableBedroomRequest);
+      const bedrooms = await bedroomService.getAllAvailableBedroom(availableBedroomRequest.startDate, availableBedroomRequest.endDate);
 
       res.status(200).json(bedrooms);
     } catch (error) {

@@ -11,10 +11,7 @@ export class BedroomService {
         return await bedroomRepository.getAllBedrooms();
     }
 
-    async getAllAvailableBedroom(availableBedroomRequest: AvailableBedroomRequest): Promise<Bedroom[]> {
-        const startDate = new Date(availableBedroomRequest.startDate);
-        const endDate = new Date(availableBedroomRequest.endDate);
-
+    async getAllAvailableBedroom(startDate: Date, endDate: Date): Promise<Bedroom[]> {
         return await bedroomRepository.getAllAvailableBedroom(startDate, endDate);
     }
 

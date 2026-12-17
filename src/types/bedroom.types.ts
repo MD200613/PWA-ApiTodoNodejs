@@ -18,6 +18,12 @@ export interface AvailableBedroomRequest {
     endDate: Date;
 }
 
+export interface AvailableBedroomRequestByType {
+    startDate: Date;
+    endDate: Date;
+    idBedroomType: string;
+}
+
 export interface CreateBedroomRequest {
     bedroomNumber: number;
     bedroomType: string;
