@@ -1,5 +1,5 @@
 import { BedroomRepository } from '../repositories/bedroom.repository';
-import { Bedroom, CreateBedroomRequest, BedroomResponse, AvailableBedroomRequest} from '../types/bedroom.types';
+import { Bedroom, CreateBedroomRequest, BedroomResponse, AvailableBedroomRequest, AvailableBedroomRequestByType} from '../types/bedroom.types';
 import { v4 as uuidv4 } from 'uuid';
 import { BedroomType, BedroomTypeResponse } from '../types/bedroomType.types';
 import { BedType } from '../types/bedType.types';
@@ -14,7 +14,7 @@ export class BedroomService {
     async getAllAvailableBedroom(availableBedroomRequest: AvailableBedroomRequest): Promise<Bedroom[]> {
         const startDate = new Date(availableBedroomRequest.startDate);
         const endDate = new Date(availableBedroomRequest.endDate);
-        
+
         return await bedroomRepository.getAllAvailableBedroom(startDate, endDate);
     }
 
@@ -23,6 +23,14 @@ export class BedroomService {
         const endDate = new Date(availableBedroomRequest.endDate);
 
         return await bedroomRepository.getAllAvailableBedroomForQuadrivago(startDate, endDate);
+    }
+
+    async getAllAvailableBedroomByType(availableBedroomRequest: AvailableBedroomRequestByType): Promise<Bedroom[]> {
+        const startDate = new Date(availableBedroomRequest.startDate);
+        const endDate = new Date(availableBedroomRequest.endDate);
+        const idBedroomType = availableBedroomRequest.idBedroomType;
+        
+        return await bedroomRepository.getAllAvailableBedroomByType(startDate, endDate, idBedroomType);
     }
 
     async getBedroomsByType(id: string): Promise<Bedroom[]> {
