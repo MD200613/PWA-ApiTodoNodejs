@@ -8,7 +8,6 @@ export const AdminMiddleware = async (
     res: Response,
     next: NextFunction
 ) => {
-    const userRepository = new UserRepository();
     const token = req.cookies?.jwt;
 
     const payload = jwt.verify(token, process.env.JWT_SECRET || "abc") as {

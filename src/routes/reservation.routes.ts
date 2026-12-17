@@ -12,6 +12,7 @@ export const createReservationRoutes = (): Router => {
 
   //Routes de récupération de réservations
   router.get('/getAll', ConnectionMiddleware, AdminMiddleware, reservationController.getAllReservations);
+  router.get('/getUserReservations', ConnectionMiddleware, reservationController.getUserReservation);
 
 
 

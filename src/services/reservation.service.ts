@@ -18,6 +18,10 @@ export class ReservationService {
         return await reservationRepository.getAllReservations();
     }
 
+    async getUserReservation(userId: string): Promise<Reservation[]> {
+        return await reservationRepository.getReservationByUser(userId);
+    }
+
     async createReservation(data: CreateReservationRequest): Promise<Reservation | null> {
         
 

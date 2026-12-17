@@ -14,6 +14,18 @@ export class ReservationController {
         }
     };
 
+    getUserReservation = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+
+        const body = req.body;
+
+        try {
+            const reservations = await reservationService.getUserReservation(body.id);
+            res.status(200).json(reservations);
+        } catch (error) {
+            next(error);
+        }
+    };
+
     createReservation = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         const reservationRequest: CreateReservationRequest = req.body;
         try {
